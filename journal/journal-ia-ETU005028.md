@@ -13,7 +13,7 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 | 2026-12-18 | Claude sonnet | Correction de syntaxe dans T1 | gardée | simplicité, pas de nouveau code, juste correciton des syntaxes |  |
 | 2 | | | | | | |
 
 ## Bilan personnel
