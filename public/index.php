@@ -61,6 +61,30 @@ Flight::route('GET /', function () {
         return "";
     }
 
+    function calculerMontant($prixCouvert, $couverts, $debut, $fin, $dateJour) {
+        $d1 = new DateTime($debut);
+        $d2 = new DateTime($fin);
+        $nbJours = (int) $d1->diff($d2)->format('%a') + 1;
+
+        $repas = $couverts * $nbJours;
+
+        $montant = $repas * $prixCouvert;
+
+        $aujourdhui = new DateTime($dateJour);
+        $ecart = (int) $aujourdhui->diff($d1)->format('%r%a');
+        if ($ecart >= 2 && $ecart <= 4) {
+            $montant = $montant + intdiv($montant * 10, 100);
+        }
+
+        if ($repas >= 100) {
+            $montant = $montant - intdiv($montant * 10, 100);
+        }
+
+        $montant = intdiv($montant + 99, 100) * 100;
+
+    return $montant;
+}
+
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
     $sql = 'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, date_reservation, montant) VALUES (?, ?, ?, ?, ?, ?, ?)';
@@ -138,14 +162,20 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+    $stmt->execute([':code' => $menu]);
+    $prix = (int) $stmt->fetchColumn();
+
+    $montant = calculerMontant($prix, (int) $couverts, $date_debut, $date_fin, $date_jour);
+
     $stmt = $pdo->prepare($sql);
-    $stmt->execute([$client, $menu, $couverts, $date_debut, $date_fin, $date_jour, 0]);
+    $stmt->execute([$client, $menu, $couverts, $date_debut, $date_fin, $date_jour, $montant]);
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' => 'Réservation enregistrée!',        // texte affiché en haut de page
-        'type' => 'succes',       // 'succes' ou 'erreur'
-        'saisie' => [],           // valeurs à remettre dans le formulaire
+        'message' =>         'message' => 'Réservation enregistrée! Montant : ' . number_format($montant, 0, '', ' ') . ' Ar',       // texte affiché en haut de page
+        'type' => 'succes',       
+        'saisie' => [],           
         'dateJour' => $date_jour,
     ]);
 });
