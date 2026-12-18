@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| RAHARINANDRIANINA Njara Hafaliana Marinah | | ETU005028 | |
+| Managnazy Soaraza | | ETU005029 | |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/njara-hafaliana/cantine-s3-Soaraza-Marinah
 
 ---
 

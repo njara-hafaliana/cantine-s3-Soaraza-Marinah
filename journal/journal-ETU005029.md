@@ -2,11 +2,11 @@
 
 > Copiez ce fichier dans `journal/` sous le nom `journal-ETU<numéro>.md` (avec votre numéro d'étudiant), puis remplissez-le au fil du travail.
 
-- **Nom et prénom** : 
-- **Numéro d'étudiant** : ETU
-- **Rôle dans le binôme** : A ou B
-- **Dépôt** : 
-- **Binôme** : 
+- **Nom et prénom** : MANAGNAZY Soaraza
+- **Numéro d'étudiant** : ETU005029
+- **Rôle dans le binôme** : B
+- **Dépôt** : https://github.com/njara-hafaliana/cantine-s3-Soaraza-Marinah
+- **Binôme** : Marinah
 
 ## Journal des tâches
 
@@ -14,7 +14,7 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-21 13:41 |Clônage du dépôt git, `composer install`, `php bin/init-db.php` | | Page affichée(formulaire de reservation) | Relecture du premier commit(Marinah, ça s'affiche bien)|
 | | | | | |
 | | | | | |
 
