@@ -173,7 +173,7 @@ Flight::route('POST /reserver', function () {
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' =>         'message' => 'Réservation enregistrée! Montant : ' . number_format($montant, 0, '', ' ') . ' Ar',       // texte affiché en haut de page
+        'message' => 'Réservation enregistrée! Montant : ' . number_format($montant, 0, '', ' ') . ' Ar',       // texte affiché en haut de page
         'type' => 'succes',       
         'saisie' => [],           
         'dateJour' => $date_jour,
