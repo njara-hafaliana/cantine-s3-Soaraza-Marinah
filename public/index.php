@@ -22,7 +22,17 @@ Flight::route('GET /', function () {
     ]);
 });
 
-// Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+ function verifierR3($debut, $dateJour) {
+        $a = new DateTime($dateJour);
+        $b = new DateTime($debut);
+        $ecart = (int) $a->diff($b)->format('%r%a');
+
+        if ($ecart < 2) {
+            return "R3 : la réservation doit commencer au moins 2 jours après la date du jour.";
+        }
+        return "";
+    }
+
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
     $sql = 'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, date_reservation, montant) VALUES (?, ?, ?, ?, ?, ?, ?)';
@@ -88,6 +98,12 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    $erreurR3 = verifierR3($date_debut, $date_jour);
+    if ($erreurR3 != '') {
+        $refuser($erreurR3);
+        return;
+    }
+
     $stmt = $pdo->prepare($sql);
     $stmt->execute([$client, $menu, $couverts, $date_debut, $date_fin, $date_jour, 0]);
     Flight::render('accueil', [
@@ -98,6 +114,8 @@ Flight::route('POST /reserver', function () {
         'saisie' => [],           // valeurs à remettre dans le formulaire
         'dateJour' => $date_jour,
     ]);
+
+   
 });
 
 Flight::start();

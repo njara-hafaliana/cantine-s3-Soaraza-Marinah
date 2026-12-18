@@ -4,8 +4,8 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| RAHARINANDRIANINA Njara Hafaliana Marinah | | ETU005028 | |
-| Managnazy Soaraza | | ETU005029 | |
+| RAHARINANDRIANINA Njara Hafaliana Marinah | | ETU005028 | njara-hafaliana |
+| Managnazy Soaraza | | ETU005029 | suar26 |
 
 Adresse du dépôt public : https://github.com/njara-hafaliana/cantine-s3-Soaraza-Marinah
 

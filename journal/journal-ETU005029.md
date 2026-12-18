@@ -14,9 +14,8 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-21 13:41 |Clônage du dépôt git, `composer install`, `php bin/init-db.php` | | Page affichée(formulaire de reservation) | Relecture du premier commit(Marinah, ça s'affiche bien)|
-| | | | | |
-| | | | | |
+| 2026-12-21 13:41 |Clônage du dépôt git, `composer install`, `php bin/init-db.php` | 80a44cd | Page affichée(formulaire de reservation) | Relecture du premier commit(Marinah, ça s'affiche bien)|
+| 2026-12-21 14:40 | VerifierR3 | | N1-15, N1-16, N1-17 | Marinah |
 
 ## Difficultés rencontrées
 

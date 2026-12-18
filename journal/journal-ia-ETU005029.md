@@ -13,8 +13,8 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 2 | 2026-12-18 14:35 | Claude | Verifier la performance de ma fonction | rejetée (ne corresppond pas à nos notes) | Test dans la route 'POST /reserver avec les données de test | |
+
 
 ## Bilan personnel
 
