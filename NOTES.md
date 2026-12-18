@@ -82,6 +82,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 (Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
 
+-$refuser pour éviter de recopier le render
+-$dateValide pour les dates
+
 ---
 
 ## Réponses aux questions de réflexion
