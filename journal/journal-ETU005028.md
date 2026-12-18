@@ -17,7 +17,7 @@ Une ligne par tâche (ou par correction importante).
 | 2026-12-18 | T1 | 3290a1f | aucun (les jeux d'essai se font en T4) | Soaraza |
 | 2026-12-18 | T2 (R1) | f559112 | N1-01, N1-02, N1-03, N1-04, N1-05, N1-06, N1-07, N1-08, N1-09 | Soaraza |
 | 2026-12-18 | T2 (R2) | 47e30ff | N1-10, N1-11, N1-12, N1-13, N1-14 | Soaraza |
-| 2026-12-18 | T4 | 47e30ff | N1-15, N1-24 | Soaraza |
+| 2026-12-18 | T4 | 06974a9 | N1-15, N1-24 | Soaraza |
 | | | | | |
 
 ## Difficultés rencontrées
