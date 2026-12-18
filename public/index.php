@@ -47,7 +47,7 @@ Flight::route('POST /reserver', function () {
     }
 
     $couverts = $donnees['couverts'] ?? '';
-    
+
     if (!ctype_digit($couverts) || (int) $couverts < 1 || (int) $couverts > 50) {
         $refuser('R1 : Les couverts doivent être un entier de 1 à 50.');
         return;
@@ -65,6 +65,29 @@ Flight::route('POST /reserver', function () {
     $date_debut = $donnees['date_debut'] ?? '';
     $date_fin = $donnees['date_fin'] ?? '';
     $date_jour = $donnees['date_jour'] ?? '';
+
+    $dateValide = function (string $texte): bool {
+        $d = DateTime::createFromFormat('!Y-m-d', $texte);
+        return $d !== false && $d->format('Y-m-d') === $texte;
+    };
+
+    if (!$dateValide($date_debut) || !$dateValide($date_fin)) {
+        $refuser('R2 : les dates doivent exister et être au format AAAA-MM-JJ.');
+        return;
+    }
+    if ($date_fin < $date_debut) {
+        $refuser('R2 : la date de fin ne peut pas être avant la date de début.');
+        return;
+    }
+    $debut = new DateTime($date_debut);
+    $fin = new DateTime($date_fin);
+    $duree = (int) $debut->diff($fin)->format('%a') + 1;
+
+    if ($duree > 5) {
+        $refuser('R2 : la durée est au plus de 5 jours.');
+        return;
+    }
+
     $stmt = $pdo->prepare($sql);
     $stmt->execute([$client, $menu, $couverts, $date_debut, $date_fin, $date_jour, 0]);
     Flight::render('accueil', [
