@@ -22,13 +22,41 @@ Flight::route('GET /', function () {
     ]);
 });
 
- function verifierR3($debut, $dateJour) {
+    function verifierR3($debut, $dateJour) {
         $a = new DateTime($dateJour);
         $b = new DateTime($debut);
         $ecart = (int) $a->diff($b)->format('%r%a');
 
         if ($ecart < 2) {
             return "R3 : la réservation doit commencer au moins 2 jours après la date du jour.";
+        }
+        return "";
+    }
+
+    function couvertsReserves($pdo, $jour) {
+        $stmt = $pdo->prepare(
+            "SELECT COALESCE(SUM(couverts), 0)
+            FROM reservations
+            WHERE statut = 'confirmee'
+            AND date_debut <= :jour
+            AND date_fin >= :jour"
+        );
+        $stmt->execute([':jour' => $jour]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    function verifierR4($pdo, $debut, $fin, $couverts) {
+        $jour = new DateTime($debut);
+        $dernier = new DateTime($fin);
+
+        while ($jour <= $dernier) {
+            $texte = $jour->format('Y-m-d');
+            $dejaReserves = couvertsReserves($pdo, $texte);
+
+            if ($dejaReserves + $couverts > 120) {
+                return "R4 : plus assez de places le " . $texte . " (déjà " . $dejaReserves . " couverts, maximum 120).";
+            }
+            $jour->modify('+1 day');
         }
         return "";
     }
@@ -101,6 +129,12 @@ Flight::route('POST /reserver', function () {
     $erreurR3 = verifierR3($date_debut, $date_jour);
     if ($erreurR3 != '') {
         $refuser($erreurR3);
+        return;
+    }
+
+    $erreurR4 = verifierR4($pdo, $date_debut, $date_fin, (int) $couverts);
+    if ($erreurR4 != '') {
+        $refuser($erreurR4);
         return;
     }
 

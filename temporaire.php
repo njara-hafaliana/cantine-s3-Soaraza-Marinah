@@ -24,33 +24,3 @@ function verifierR2($debut, $fin) {
 }
 
 
-
-// Couverts déjà réservés (réservations confirmées) pour un jour donné
-function couvertsReserves($pdo, $jour) {
-    $stmt = $pdo->prepare(
-        "SELECT COALESCE(SUM(couverts), 0)
-         FROM reservations
-         WHERE statut = 'confirmee'
-           AND date_debut <= :jour
-           AND date_fin >= :jour"
-    );
-    $stmt->execute([':jour' => $jour]);
-    return (int) $stmt->fetchColumn();
-}
-
-// R4 : on teste chaque jour de la période
-function verifierR4($pdo, $debut, $fin, $couverts) {
-    $jour = new DateTime($debut);
-    $dernier = new DateTime($fin);
-
-    while ($jour <= $dernier) {
-        $texte = $jour->format('Y-m-d');
-        $dejaReserves = couvertsReserves($pdo, $texte);
-
-        if ($dejaReserves + $couverts > 120) {
-            return "R4 : plus assez de places le " . $texte . " (déjà " . $dejaReserves . " couverts, maximum 120).";
-        }
-        $jour->modify('+1 day');
-    }
-    return "";
-}
