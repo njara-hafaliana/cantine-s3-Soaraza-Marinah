@@ -148,8 +148,6 @@ Flight::route('POST /reserver', function () {
         'saisie' => [],           // valeurs à remettre dans le formulaire
         'dateJour' => $date_jour,
     ]);
-
-   
 });
 
 Flight::start();
