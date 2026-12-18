@@ -43,7 +43,7 @@ git init
 git add .
 git commit -m "Projet de départ"
 git branch -M main
-git remote add origin https://github.com/<compte>/cantine-s3-....git
+git remote add origin https://github.com/njara-hafaliana/cantine-s3-Soaraza-Marinah.git
 git push -u origin main
 ```
 
