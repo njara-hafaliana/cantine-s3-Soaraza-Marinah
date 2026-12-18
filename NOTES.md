@@ -88,10 +88,10 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
 
+1. Parce que n'importe qui peut changer le type de l'input en l'inscpectant dans le navigateur(F12->inspecteur)
+2. dans couvertsReserves(), qui ne prends que les reservations confirmées. Si on l'oubliait, Mme Hanta verra des jours pleins de reservations or que ce sont des reservations annulées, on annulera donc des reservations alors que les places sont encore libres
+3. POur bien detecter le vrai erreur: R4 ne peut pas verifier avant R2 par exemple. Exemple: Couverts demandées: 0, date debut: 2026-03-05 date fin: 2026-03-01. R1 s'affiche car on verifie d'abord le nombre de couverts saisies puis les dates.
 ### Niveau 2
 
 1. 
